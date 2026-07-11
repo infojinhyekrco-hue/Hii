@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>김규민에게 ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Noto Sans KR',sans-serif;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffd4e8,#ffe9f3,#ffd8ea);
+    background-size:300% 300%;
+    animation:bgMove 10s ease infinite;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.container{
+
+    width:90%;
+    max-width:520px;
+
+    background:rgba(255,255,255,.85);
+
+    backdrop-filter:blur(15px);
+
+    border-radius:30px;
+
+    padding:35px;
+
+    text-align:center;
+
+    position:relative;
+
+    z-index:5;
+
+    box-shadow:0 15px 50px rgba(255,105,180,.25);
+
+    animation:fadeUp 1s;
+
+}
+
+.profile{
+
+    width:220px;
+    height:220px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:6px solid white;
+
+    box-shadow:
+    0 0 20px hotpink,
+    0 0 45px #ff9ac6,
+    0 0 70px #ffcce2;
+
+    animation:
+    floating 3s ease-in-out infinite,
+    glow 2s infinite;
+
+}
+
+@keyframes floating{
+
+50%{
+
+transform:translateY(-12px);
+
+}
+
+}
+
+@keyframes glow{
+
+50%{
+
+box-shadow:
+0 0 40px hotpink,
+0 0 70px #ff94c4,
+0 0 110px #ffc7df;
+
+}
+
+}
+
+h1{
+
+margin-top:20px;
+
+color:#ff2f7d;
+
+font-size:40px;
+
+}
+
+h2{
+
+margin:15px 0 25px;
+
+color:#ff5b98;
+
+}
+
+#typing{
+
+line-height:2;
+
+color:#666;
+
+min-height:250px;
+
+white-space:pre-line;
+
+}
+
+.buttons{
+
+position:relative;
+
+width:320px;
+
+height:170px;
+
+margin:25px auto;
+
+}
+
+button{
+
+padding:16px 35px;
+
+border:none;
+
+border-radius:50px;
+
+cursor:pointer;
+
+font-size:20px;
+
+transition:.3s;
+
+}
+
+#yesBtn{
+
+position:absolute;
+
+left:20px;
+
+top:55px;
+
+background:#ff4d93;
+
+color:white;
+
+box-shadow:0 0 20px hotpink;
+
+}
+
+#yesBtn:hover{
+
+transform:scale(1.08);
+
+}
+
+#noBtn{
+
+position:absolute;
+
+right:20px;
+
+top:55px;
+
+background:#888;
+
+color:white;
+
+}
+
+#teaseText{
+
+height:40px;
+
+font-weight:bold;
+
+color:#ff2f7d;
+
+margin-top:15px;
+
+}
+
+.hearts,
+.petals{
+
+position:fixed;
+
+inset:0;
+
+pointer-events:none;
+
+}
+
+.heart,
+.petal{
+
+position:absolute;
+
+animation:fall linear forwards;
+
+}
+
+@keyframes fall{
+
+from{
+
+transform:translateY(-10vh) rotate(0deg);
+
+}
+
+to{
+
+transform:translateY(110vh) rotate(360deg);
+
+}
+
+}
+
+#loveScreen{
+
+position:fixed;
+
+inset:0;
+
+background:linear-gradient(135deg,#ff79b2,#ffd7ea);
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+flex-direction:column;
+
+text-align:center;
+
+opacity:0;
+
+visibility:hidden;
+
+transition:.8s;
+
+z-index:999;
+
+padding:30px;
+
+color:white;
+
+}
+
+#loveScreen.show{
+
+opacity:1;
+
+visibility:visible;
+
+}
+
+#loveScreen h1{
+
+font-size:60px;
+
+color:white;
+
+}
+
+#loveScreen h2{
+
+font-size:38px;
+
+color:white;
+
+margin:20px;
+
+}
+
+#loveScreen p{
+
+font-size:24px;
+
+line-height:2;
+
+}
+
+@keyframes fadeUp{
+
+from{
+
+opacity:0;
+
+transform:translateY(40px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="hearts"></div>
+<div class="petals"></div>
+
+<div class="container">
+
+<img src="profile.jpg" class="profile">
+
+<h1>김규민 ❤️</h1>
+
+<h2>내 진심을 전하고 싶어.</h2>
+
+<p id="typing">
+규민아,
+
+처음 너를 만난 순간부터
+조금씩 너를 좋아하게 되었어.
+
+네 웃는 모습,
+네 따뜻한 말,
+네 모든 모습이
+나에게는 정말 소중해.
+
+오늘은 용기를 내서 말할게.
+
+김규민,
+정말 많이 사랑해.
+
+내 마음을 받아줄래? ❤️
+</p>
+
+<div class="buttons">
+
+<button id="yesBtn">
+❤️ 네 ❤️
+</button>
+
+<button id="noBtn">
+아니요
+</button>
+
+</div>
+
+<div id="teaseText"></div>
+
+</div>
+
+<div id="loveScreen">
+
+<h1>❤️ 김규민 ❤️</h1>
+
+<h2>사랑해.</h2>
+
+<p>
+
+김규민,
+
+너를 만나서 정말 행복해.
+
+앞으로도
+
+오래오래
+
+너와 함께하고 싶어.
+
+내 남자친구가 되어줄래? 💖
+
+</p>
+
+</div>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const teaseText = document.getElementById("teaseText");
+const loveScreen = document.getElementById("loveScreen");
+const typing = document.getElementById("typing");
+
+let yesScale = 1;
+
+// =========================
+// 효과: 타이핑
+// =========================
+const text = typing.innerText;
+typing.innerText = "";
+
+let index = 0;
+
+function typeWriter(){
+
+    if(index < text.length){
+
+        typing.innerText += text.charAt(index);
+
+        index++;
+
+        setTimeout(typeWriter,35);
+
+    }
+
+}
+
+window.onload = function(){
+
+    typeWriter();
+
+};
+
+// =========================
+// NO 버튼 메시지
+// =========================
+
+const messages = [
+
+"정말 아니야? 🥺",
+
+"한 번만 생각해 줘...💗",
+
+"도망갈 수 없어! 😆",
+
+"난 진심이야. ❤️",
+
+"김규민... 사랑해. 💖",
+
+"'네'를 눌러주면 행복할 거야. 🌸",
+
+"내 마음을 받아줘. 🥹",
+
+"아직도 아니야? 😢"
+
+];
+
+// =========================
+// NO 버튼 도망가기
+// =========================
+
+function moveNo(){
+
+const maxX =
+window.innerWidth-noBtn.offsetWidth-20;
+
+const maxY =
+window.innerHeight-noBtn.offsetHeight-20;
+
+const x=Math.random()*maxX;
+
+const y=Math.random()*maxY;
+
+noBtn.style.position="fixed";
+
+noBtn.style.left=x+"px";
+
+noBtn.style.top=y+"px";
+
+yesScale+=0.12;
+
+yesBtn.style.transform=`scale(${yesScale})`;
+
+teaseText.innerHTML=
+messages[Math.floor(Math.random()*messages.length)];
+
+}
+
+noBtn.addEventListener("mouseover",moveNo);
+
+noBtn.addEventListener("touchstart",function(e){
+
+e.preventDefault();
+
+moveNo();
+
+});
+
+// =========================
+// YES 버튼
+// =========================
+
+yesBtn.addEventListener("click",function(){
+
+loveScreen.classList.add("show");
+
+for(let i=0;i<120;i++){
+
+createExplosion();
+
+}
+
+});
+
+// =========================
+// 하트 떨어지기
+// =========================
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(20+Math.random()*25)+"px";
+
+heart.style.animationDuration=(4+Math.random()*3)+"s";
+
+document.querySelector(".hearts").appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},7000);
+
+}
+
+setInterval(createHeart,250);
+
+// =========================
+// 벚꽃 떨어지기
+// =========================
+
+function createPetal(){
+
+const petal=document.createElement("div");
+
+petal.className="petal";
+
+petal.innerHTML="🌸";
+
+petal.style.left=Math.random()*100+"vw";
+
+petal.style.fontSize=(18+Math.random()*12)+"px";
+
+petal.style.animationDuration=(6+Math.random()*3)+"s";
+
+document.querySelector(".petals").appendChild(petal);
+
+setTimeout(()=>{
+
+petal.remove();
+
+},9000);
+
+}
+
+setInterval(createPetal,500);
+
+// =========================
+// 하트 폭발
+// =========================
+
+function createExplosion(){
+
+const heart=document.createElement("div");
+
+heart.innerHTML="💖";
+
+heart.style.position="fixed";
+
+heart.style.left="50%";
+
+heart.style.top="50%";
+
+heart.style.fontSize=(20+Math.random()*35)+"px";
+
+heart.style.pointerEvents="none";
+
+heart.style.transition="all 2s ease";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+
+const x=(Math.random()-0.5)*900;
+
+const y=(Math.random()-0.5)*900;
+
+heart.style.transform=
+`translate(${x}px,${y}px) rotate(720deg)`;
+
+heart.style.opacity="0";
+
+},30);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},2000);
+
+}
+</script>
+
+</body>
+</html>
+
